@@ -63,9 +63,87 @@ header("Pragma: no-cache");
   height: 150px; 
 } 
 </style>
+<style>
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+}
+
+.popup-onload {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 101;
+    display: none;
+}
+
+.cnt223 {
+    width: 600px;
+    max-width: calc(100% - 40px);
+    margin: 100px auto;
+    background: #f3f3f3;
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px #000;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.cnt223 p {
+    color: #555;
+    font-size: 20px;
+    font-family: sans-serif;
+    line-height: 1.5;
+}
+
+.cnt223 a {
+    color: #d91900;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.close {
+    display: inline-block;
+    margin-top: 15px;
+    cursor: pointer;
+}
+</style>
+
 </head>
 
 <body id="root" class="">
+<div class='popup-onload'>
+<div class='cnt223'>
+
+<p>
+<center><h2>Prof. S. P. Misra Memorial Best Paper Award</h2></center>
+
+<string>24th IEEE OITS International Conference on Information Technology (OCIT 2026)</strong><br>
+December 17-19, 2026 | NIT Kurukshetra, India<br>
+
+<strong>About the Award</strong><br>
+
+Instituted in memory of Prof. S. P. Misra, Founding President of the Orissa Information Technology Society (OITS), this flagship award honors outstanding original research presented at OCIT 2026. It celebrates his enduring legacy by recognizing technical excellence, innovation, and impactful contributions to Information Technology.
+<br>
+Award Prize & Recognition<br>
+
+The winning paper's authors will receive:<br>
+* Cash Prize: INR 10000 / Equivalent USD<br>
+* Official Certificate: Signed by the General Chairs, TPC Chairs, and OITS Leadership<br>
+* Commemorative Plaque: Presented during the OCIT 2026 Valedictory Ceremony<br>
+* Conference Spotlight: Featured recognition on the OCIT 2026 website and official channels<br>
+<br/>
+<br/>
+<a href='' class='close'>Close</a>
+</p>
+</div>
+</div>
 
 <nav class="navbar navbar-default">
 	<div class="container">
@@ -660,6 +738,30 @@ National Institute of Technology, Kurukshetra<BR>
   gtag('js', new Date());
 
   gtag('config', 'UA-117801580-1');
+</script>
+
+<script>
+$(document).ready(function() {
+
+    var overlay = $('<div id="overlay"></div>');
+
+    $('body').append(overlay);
+
+    overlay.fadeIn(300);
+    $('.popup-onload').fadeIn(300);
+
+    $('.close').click(function(e) {
+        e.preventDefault();
+
+        $('.popup-onload').fadeOut(200);
+        overlay.fadeOut(200, function() {
+            $(this).remove();
+        });
+
+        return false;
+    });
+
+});
 </script>
 
 </body>
